@@ -291,7 +291,8 @@
             <div class="form-group"><label for="merchandiseName">Name</label><input type="text" id="merchandiseName" class="text-input" /></div>
             <div class="form-group"><label for="merchandiseDescription">Description</label><input type="text" id="merchandiseDescription" class="text-input" /></div>
             <div class="form-group"><label for="merchandiseImageUrl">Image URL</label><input type="url" id="merchandiseImageUrl" class="text-input" placeholder="https://..." /></div>
-            <div class="form-group"><label for="merchandisePointsRequired">Points required</label><input type="number" min="0" id="merchandisePointsRequired" class="text-input" value="0" /></div>
+            <div class="form-group"><label for="merchandiseValueInRupees">Value (INR)</label><input type="number" min="0" id="merchandiseValueInRupees" class="text-input" placeholder="e.g. 300" /></div>
+            <div class="form-group"><label for="merchandisePointsRequired">Points required</label><input type="number" min="0" id="merchandisePointsRequired" class="text-input" value="0" /><span class="description-hint" id="merchandisePointsHint">Setting a value above overrides this at the current redemption ratio when saved.</span></div>
             <div class="form-group"><label for="merchandiseStock">Inventory</label><input type="number" min="0" id="merchandiseStock" class="text-input" value="0" /></div>
             <div class="form-group form-checkbox"><label><input type="checkbox" id="merchandiseActive" checked /> Active in app</label></div>
           </div>
@@ -307,6 +308,12 @@
             <input type="number" min="1" id="reward-referralPoints" class="text-input" />
             <label class="misc-col-label" for="reward-referralSignupPoints">Referred user reward points</label>
             <input type="number" min="1" id="reward-referralSignupPoints" class="text-input" />
+            <label class="misc-col-label" for="reward-netRevenueFactor">Net revenue factor (%)</label>
+            <input type="number" min="0" max="100" id="reward-netRevenueFactor" class="text-input" />
+            <span class="description-hint">Used to suggest reward points per credit on new plans — a conservative estimate of net revenue after platform fees (e.g. 70% assumes a worst-case 30% Apple IAP cut).</span>
+            <label class="misc-col-label" for="reward-merchandiseRedemptionRatioPercent">Merchandise redemption ratio (%)</label>
+            <input type="number" min="0" max="100" id="reward-merchandiseRedemptionRatioPercent" class="text-input" />
+            <span class="description-hint">e.g. 30% means ₹1,000 of accumulated point-value makes a user eligible for ₹300 of merchandise.</span>
           </div>
           <div class="misc-group">
             <h4 class="misc-group-title">Level Names, Thresholds &amp; Rewards</h4>

@@ -80,6 +80,7 @@
   let totalPlans = 0;
   let sortKey = '';
   let sortDir = 'asc';
+  let netRevenueFactor = 0.7;
 
   function renderPagination(page, totalPages, onPageChange) {
     pagerEl.innerHTML = '';
@@ -216,6 +217,7 @@
     document.getElementById('detailPlanStatus').textContent = plan.status || 'Not specified';
     document.getElementById('detailPlanCredits').textContent = String(plan.creditCount == null ? 'Not specified' : plan.creditCount);
     document.getElementById('detailPlanPrice').textContent = (plan.currency || 'INR') + ' ' + Number(plan.cost || 0).toLocaleString('en-IN');
+    document.getElementById('detailPlanRewardPoints').textContent = String(plan.rewardPointsPerCredit == null ? 'Not set' : plan.rewardPointsPerCredit);
     document.getElementById('detailPlanPurpose').textContent = plan.purpose || 'Not specified';
     document.getElementById('detailPlanExpiry').textContent = plan.neverExpires ? 'Never expires' : (String(plan.expiryDays || 0) + ' days');
     document.getElementById('detailPlanCreated').textContent = formatDate(plan.createdAt);
@@ -254,8 +256,10 @@
     document.getElementById('planCreditCount').value = '';
     document.getElementById('planCost').value = '';
     document.getElementById('planCurrency').value = 'INR';
+    document.getElementById('planRewardPointsPerCredit').value = '';
     expiryDaysEl.value = '';
     setNeverExpires(false);
+    updateRewardPointsHint();
   }
 
   async function loadPlans(page) {
@@ -303,6 +307,8 @@
     const currency = document.getElementById('planCurrency').value || 'INR';
     const neverExpires = neverExpiresEl.checked;
     const expiryDays = parseInt(document.getElementById('planExpiryDays').value, 10);
+    const rewardPointsPerCreditRaw = document.getElementById('planRewardPointsPerCredit').value;
+    const rewardPointsPerCredit = rewardPointsPerCreditRaw ? parseInt(rewardPointsPerCreditRaw, 10) : undefined;
 
     if (!name) {
       toast('Name is required');
@@ -320,6 +326,10 @@
       toast('Expiry period (days) must be at least 1');
       return;
     }
+    if (rewardPointsPerCredit !== undefined && (!Number.isInteger(rewardPointsPerCredit) || rewardPointsPerCredit < 0)) {
+      toast('Reward points per completed request must be 0 or greater');
+      return;
+    }
 
     const body = {
       name: name,
@@ -330,6 +340,7 @@
       neverExpires: neverExpires,
       expiryDays: neverExpires ? 1 : expiryDays,
     };
+    if (rewardPointsPerCredit !== undefined) body.rewardPointsPerCredit = rewardPointsPerCredit;
     const result = await apiAbs(API_BASE + '/v1/subscription/plans', {
       method: 'POST',
       body: JSON.stringify(body),
@@ -445,7 +456,25 @@
     }
     const limit = result.data.dailyRequestLimit;
     input.value = Number.isInteger(limit) && limit >= 0 ? String(limit) : '0';
+    const rewards = result.data.rewards || {};
+    if (rewards.netRevenueFactor > 0) netRevenueFactor = rewards.netRevenueFactor;
+    updateRewardPointsHint();
   }
+
+  function updateRewardPointsHint() {
+    const hint = document.getElementById('planRewardPointsHint');
+    if (!hint) return;
+    const cost = parseFloat(document.getElementById('planCost').value);
+    const creditCount = parseInt(document.getElementById('planCreditCount').value, 10);
+    if (!(cost >= 0) || !(creditCount >= 1)) {
+      hint.textContent = 'Leave blank to auto-suggest from cost, credits, and the net revenue factor.';
+      return;
+    }
+    const suggested = Math.floor((cost / creditCount) * netRevenueFactor);
+    hint.textContent = 'Leave blank to auto-use the suggested value (' + suggested + ', based on a ' + Math.round(netRevenueFactor * 100) + '% net-revenue assumption).';
+  }
+  document.getElementById('planCost').addEventListener('input', updateRewardPointsHint);
+  document.getElementById('planCreditCount').addEventListener('input', updateRewardPointsHint);
 
   document.getElementById('dailyRequestLimitSave').addEventListener('click', async function () {
     const input = document.getElementById('dailyRequestLimit');

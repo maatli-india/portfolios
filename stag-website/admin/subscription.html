@@ -186,6 +186,11 @@
               <option value="INR" selected>INR</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="planRewardPointsPerCredit">Reward points per completed request</label>
+            <input type="number" id="planRewardPointsPerCredit" class="text-input" min="0" placeholder="auto" />
+            <span class="description-hint" id="planRewardPointsHint">Leave blank to auto-suggest from cost, credits, and the net revenue factor.</span>
+          </div>
           <div class="form-group plan-create-half">
             <label for="planDescription">Description</label>
             <textarea id="planDescription" class="text-input" rows="4" placeholder="Get access to users planning similar visits&#10;Connect with people who share your interests&#10;Send and receive visit plan requests&#10;Credits are valid for 30 days"></textarea>
@@ -250,6 +255,7 @@
         <div class="modal-field"><span class="mf-label">Status</span><span class="mf-value" id="detailPlanStatus"></span></div>
         <div class="modal-field"><span class="mf-label">Credits</span><span class="mf-value" id="detailPlanCredits"></span></div>
         <div class="modal-field"><span class="mf-label">Price</span><span class="mf-value" id="detailPlanPrice"></span></div>
+        <div class="modal-field"><span class="mf-label">Reward points per request</span><span class="mf-value" id="detailPlanRewardPoints"></span></div>
         <div class="modal-field"><span class="mf-label">Purpose</span><span class="mf-value" id="detailPlanPurpose"></span></div>
         <div class="modal-field"><span class="mf-label">Validity</span><span class="mf-value" id="detailPlanExpiry"></span></div>
         <div class="modal-field"><span class="mf-label">Created</span><span class="mf-value" id="detailPlanCreated"></span></div>
