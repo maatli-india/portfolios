@@ -1,309 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>māatli — steering the future of the mobile app universe</title>
-
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-
-  <link rel="icon" href="/assets/images/favicon_io/favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon_io/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon_io/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon_io/favicon-16x16.png">
-  <link rel="manifest" href="/assets/images/favicon_io/site.webmanifest">
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <link rel="font" href="assets/fonts/CrystalItalic-R6A.ttf">
-  <!-- <link rel="stylesheet" href="assets/css/navbar.css" /> -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maatli Tech — steering the future of the mobile app universe</title>
+  <meta name="description" content="Maatli Tech is a product house from Jaipur building its own ecosystem of mobile apps across mobile, AI and cloud.">
+  <meta name="theme-color" content="#0c0a09">
+  <meta property="og:title" content="Maatli Tech — steering the future of the mobile app universe">
+  <meta property="og:description" content="Maatli Tech is a product house from Jaipur building its own ecosystem of mobile apps across mobile, AI and cloud.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/images/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=4">
+  <script src="/assets/js/site.js?v=4" defer></script>
 </head>
-
 <body>
-  <script src ="assets/js/main.js" defer ></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  
-<nav class="navbar">
-
-  <div class="nav-left">
-    <div class="clock-display" id="clock">
-
-      <!-- DAY -->
-      <span class="clock-day" id="clock-day">MON</span>
-
-      <div class="clock-divider"></div>
-
-      <!-- DATE -->
-      <div class="clock-group clock-date">
-        <div class="digit" id="dd1"></div>
-        <div class="digit" id="dd2"></div>
-        <span class="date-sep">/</span>
-        <div class="digit" id="mo1"></div>
-        <div class="digit" id="mo2"></div>
-        <span class="date-sep">/</span>
-        <div class="digit" id="yr3"></div>
-        <div class="digit" id="yr4"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="/" class="brand" aria-label="Maatli Tech home"><span class="logo" aria-hidden="true">maatl<span class="logo-i">ı</span></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
+        <a href="/about.html">./about</a>
+        <a href="/services.html">./services</a>
+        <a href="/products.html">./products</a>
+        <a href="/careers.html">./careers</a>
+        <a href="/contact.html" class="btn btn-outline">contact()</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero grid-bg">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="status"><span class="dot" aria-hidden="true"></span><span>Jaipur · IST</span><span class="clock" data-clock aria-label="Current time in Jaipur">--:--:--</span></div>
+      <h1>Steering the future of the <span>mobile app universe.</span></h1>
+      <p class="hero-lede">Maatli Tech is a product house. We design, engineer and ship our own apps across mobile, AI and cloud — one self-sustaining ecosystem that puts the user above all else.</p>
+      <div class="actions">
+        <a href="/products.html" class="btn btn-accent">Explore products</a>
+        <a href="/about.html" class="btn btn-ghost">Who we are</a>
       </div>
-
-      <div class="clock-divider"></div>
-
-      <!-- TIME -->
-      <div class="clock-group">
-        <div class="digit" id="h1"></div>
-        <div class="digit" id="h2"></div>
-        <div class="colon">
-          <div class="colon-dot"></div>
-          <div class="colon-dot"></div>
-        </div>
-        <div class="digit" id="m1"></div>
-        <div class="digit" id="m2"></div>
-        <div class="colon">
-          <div class="colon-dot"></div>
-          <div class="colon-dot"></div>
-        </div>
-        <div class="digit" id="s1"></div>
-        <div class="digit" id="s2"></div>
-      </div>
-
     </div>
-  </div>  <!-- ✅ nav-left closes HERE, before nav-right opens -->
-
-  <div class="nav-right">
-    <a href="/about.html" class="nav-btn">
-      About
-      <span class="border-h"></span>
-      <span class="border-v"></span>
-    </a>
-    <a href="/services.html" class="nav-btn">
-      Services
-      <span class="border-h"></span>
-      <span class="border-v"></span>
-    </a>
-    <a href="/careers.html" class="nav-btn">
-      Careers
-      <span class="border-h"></span>
-      <span class="border-v"></span>
-    </a>
-    <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal" class="nav-btn contact">
-      Contact
-      <span class="border-h"></span>
-      <span class="border-v"></span>
-    </a>
-  </div>
-
-</nav>
-  <!-- ═══════════════════════════════════════
-     HERO
-═══════════════════════════════════════ -->
-  <section class="hero">
-    <div class="hero-bg-img"></div>
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content fade-in">
-
-      <h1 class="hero-company-name">Maatli Tech Private Limited</h1>
-
-      <p class="hero-tagline">
-        steering the future of the<br>
-        <strong>mobile app universe</strong>
-      </p>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════
-     CHARIOTEERS
-═══════════════════════════════════════ -->
-  <section class="charioteers fade-in-2">
-    <h2>we are the charioteers of tech</h2>
-    <p>
-      we embody the spirit of guidance and mastery.<br>
-      we are a product house that fills the gaps in the digital landscape with
-      our own proprietary solutions. maatli is redefining the mobile experience
-      through a self sustaining ecosystem of apps that prioritize the user above
-      all else.
-    </p>
-
-  </section>
-
-  <!-- ═══════════════════════════════════════
-     OUR PRODUCTS
-═══════════════════════════════════════ -->
-  <section class="products-section">
-    <div class="products-intro fade-in-2">
-      <h2>our products</h2>
-      <p>Purpose-built apps from Maatli Tech Private Limited, designed to solve real problems for real users.</p>
-    </div>
-
-    <div class="apps-section">
-      <div class="app-row stag fade-in">
-        <a href="https://stag.org.in/" target="_blank" rel="noopener noreferrer" class="app-card stag-card stag-link">
-          <span class="app-badge">a Maatli Tech product</span>
-          <h3 class="app-name">STAG</h3>
-          <p class="app-tagline">Discover events. Make plans. Attend together.</p>
-          <p>STAG is an event discovery and visit-planning app built by Maatli Tech Private Limited. It helps adults find events, create plans, connect with people, and coordinate visits.</p>
-          <ul class="app-features">
-            <li>Discover events and venues near you</li>
-            <li>Create and manage visit plans</li>
-            <li>Send requests and coordinate in-app</li>
-          </ul>
-          <div class="stag-pills">
-            <span>Location-based discovery</span>
-            <span>Visit planning</span>
-            <span>Verified profiles</span>
-            <span>Real-time chat</span>
-            <span>Safety tools</span>
-          </div>
-          <span class="app-platforms">Explore STAG <i class="bi bi-arrow-up-right"></i></span>
-        </a>
-      </div>
-    </div><!-- /.apps-section -->
-  </section>
-  <!-- ═══════════════════════════════════════
-     CAREERS STRIP
-═══════════════════════════════════════ -->
-  <div class="careers-strip fade-in-3">
-    <div class="careers-box">
-      <p>
-        want to join our exciting team? send your resume at
-        <strong>careers@maatli.com</strong>
-      </p>
-    </div>
-  </div>
-
-  <!-- CONTACT MODAL -->
-  <div class="modal fade custom-modal" id="contactModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-
-        <!-- HEADER -->
-        <div class="modal-header">
-          <h5 class="modal-title">Contact Us</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-
-        <!-- BODY -->
-        <div class="modal-body">
-          <form>
-
-            <!-- Row: Name + Phone -->
-            <div class="row">
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Enter Name</label>
-                <input type="text" class="form-control" placeholder="Your Name" required>
-              </div>
-
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" class="form-control" placeholder="Your Phone Number" required>
-              </div>
-            </div>
-
-            <!-- Email -->
-            <div class="mb-3">
-              <label class="form-label">Email Address</label>
-              <input type="email" class="form-control" placeholder="Your Email Address" required>
-            </div>
-
-            <!-- Message -->
-            <div class="mb-3">
-              <label class="form-label">Type Your Query</label>
-              <textarea class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
-            </div>
-
-            <!-- TEXT + BUTTON ROW -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-
-              <p class="mb-0 small">
-                You can also send your query on
-                <strong>
-                  <a href="mailto:contact@maatli.com">contact@maatli.com</a>
-                </strong>
-              </p>
-
-              <button type="submit" class="btn btn-primary px-4">
-                Send Message
-              </button>
-
-            </div>
-
-          </form>
-          <p class="modal-addr"><i class="bi bi-geo-alt"></i> Maatli Tech Private Limited &mdash; C-08, Ground Floor Mahal, Aangan, Kh. No. 1084, Sitapura Industrial Area, Jaipur &ndash; 302022, Rajasthan</p>
-        </div>
-
+    <div class="terminal" role="img" aria-label="Terminal listing Maatli Tech's product, values and technology stack">
+      <div class="term-bar" aria-hidden="true"><i style="background:#ef4444"></i><i style="background:#f97316"></i><i style="background:#22c55e"></i><span>~/maatli</span></div>
+      <div class="term-body" aria-hidden="true">
+        <span><b>$</b> maatli products --list</span>
+        <span class="out">→ trickle &nbsp;&nbsp;people-powered delivery</span>
+        <span class="out">→ next &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in the workshop…</span>
+        <span class="gap"><b>$</b> maatli values</span>
+        <span class="out">user_first · innovation · craft · transparency</span>
+        <span class="gap"><b>$</b> maatli stack</span>
+        <span class="out">swift kotlin flutter node python gcp</span>
+        <span class="gap"><b>$</b> <span class="cursor"></span></span>
       </div>
     </div>
   </div>
-  <!-- ═══════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════ -->
-  <footer>
-    <div class="footer-main">
+</section>
 
-      <!-- Nav links -->
-      <div class="footer-links-group">
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">// capabilities</span><h2>What we ship</h2></div>
+      <p>We are a product house, not an agency. Everything we build is ours — conceived in-house, engineered with care and deployed at scale.</p>
+    </div>
+    <div class="cells cells-3 reveal"><div class="cell"><span class="seg">01</span><h3>Mobile apps</h3><p>Native and cross-platform apps for iOS and Android. Performant, accessible and built to last.</p></div><div class="cell"><span class="seg">02</span><h3>AI &amp; ML</h3><p>Computer vision, NLP and predictive models, woven seamlessly into the user experience.</p></div><div class="cell"><span class="seg">03</span><h3>UI/UX design</h3><p>Interfaces that feel natural and look exceptional, designed from first principles with real users.</p></div><div class="cell"><span class="seg">04</span><h3>Product strategy</h3><p>We validate, prioritise and roadmap. Clear thinking before a single line of code is written.</p></div><div class="cell"><span class="seg">05</span><h3>App ecosystems</h3><p>Multiple apps, one cohesive ecosystem: shared infrastructure, cross-app intelligence, unified identity.</p></div><div class="cell"><span class="seg">06</span><h3>Security &amp; compliance</h3><p>Privacy-first architecture and OWASP-aligned practices, with data protection built in from day one.</p></div></div>
+  </div>
+</section>
 
-        <div class="footer-col">
-          <span class="footer-col-heading">Company</span>
-          <a href="about.html">
-            <i class="bi bi-building"></i> about us
-          </a>
-          <a href="services.html">
-            <i class="bi bi-grid"></i> services
-          </a>
-          <a href="careers.html">
-            <i class="bi bi-person-badge"></i> careers
-          </a>
-        </div>
+<section style="padding-top:0">
+  <div class="wrap">
+<div class="tk reveal">
+  <a href="https://trickle.org.in/" class="tk-logo" target="_blank" rel="noopener" aria-label="trickle">
+    <svg width="34" height="31" viewBox="0 0 100 90" aria-hidden="true"><path d="M19 24C14 46 34 50 52 58c14 6 18 8 22 12" fill="none" stroke="#0F6E56" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="16" r="9" fill="#101828"/><circle cx="78" cy="74" r="14" fill="#F5A623"/></svg>
+    <span>trickle</span>
+  </a>
+  <div class="tk-text">
+    <p class="tk-eyebrow">People-powered delivery</p>
+    <p>Send parcels with travellers already going your way.</p>
+  </div>
+  <a href="https://trickle.org.in/" class="tk-btn" target="_blank" rel="noopener">Visit trickle.org.in ↗</a>
+</div>
+</div>
+</section>
 
-        <div class="footer-col">
-          <span class="footer-col-heading">Legal</span>
-          <a href="terms.html">
-            <i class="bi bi-file-text"></i> terms &amp; conditions
-          </a>
-          <a href="privacy.html">
-            <i class="bi bi-shield-check"></i> privacy policy
-          </a>
-        </div>
+<section class="bordered">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="eyebrow">// principles</span><h2>We are the charioteers of tech</h2></div>
+      <p>We embody the spirit of guidance and mastery — filling gaps in the digital landscape with our own proprietary solutions.</p></div>
+    <div class="cells cells-4 reveal"><div class="cell"><span class="seg">01</span><h3>User first</h3><p>Every feature, every interaction, every pixel — judged by one measure: does it serve the user?</p></div><div class="cell"><span class="seg">02</span><h3>Innovation</h3><p>We question assumptions and embrace emerging technology to build what hasn't been built before.</p></div><div class="cell"><span class="seg">03</span><h3>Craftsmanship</h3><p>We take pride in the quality of our work. Shortcuts are not in our vocabulary.</p></div><div class="cell"><span class="seg">04</span><h3>Transparency</h3><p>Honest communication with our users, our partners and each other — always.</p></div></div>
+  </div>
+</section>
 
-        <div class="footer-col">
-          <span class="footer-col-heading">Help</span>
-          <a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">
-            <i class="bi bi-envelope"></i> contact us
-          </a>
-          <a href="mailto:support@maatli.com">
-            <i class="bi bi-life-preserver"></i> support
-          </a>
-        </div>
 
+<section class="grid-bg" style="border-bottom:1px solid var(--line)">
+  <div class="wrap strip reveal">
+    <div>
+      <span class="eyebrow">// careers</span>
+      <h2>We're not hiring just yet — but soon.</h2>
+      <p>We're building a small team of engineers, designers and product thinkers. Openings will be posted here first, so check back.</p>
+    </div>
+    <a href="/careers.html" class="btn btn-ghost">About working here →</a>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap strip reveal">
+    <div>
+      <span class="eyebrow">// say hello</span>
+      <h2>Have something in mind?</h2>
+      <p>We'd love to hear what you're working on. Drop us a message and we'll get back to you.</p>
+    </div>
+    <a href="/contact.html" class="btn btn-accent">Get in touch</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href="/" class="brand" aria-label="Maatli Tech home"><span class="logo" aria-hidden="true">maatl<span class="logo-i">ı</span></span></a>
+        <p>C-08, Ground Floor Mahal, Aangan, Kh. No. 1084, Sitapura Industrial Area, Jaipur – 302022, Rajasthan, India</p>
       </div>
-
-      <!-- Social icons (real SVG assets) -->
-      <div class="footer-socials">
-        <a href="#" class="social-icon" aria-label="Instagram">
-          <img src="assets/images/icons/icon_insta.svg" alt="Instagram" />
-        </a>
-        <a href="#" class="social-icon" aria-label="X">
-          <img src="assets/images/icons/icon_x.svg" alt="X" />
-        </a>
-        <a href="#" class="social-icon" aria-label="YouTube">
-          <img src="assets/images/icons/icon_youtube.svg" alt="YouTube" />
-        </a>
+      <div class="footer-cols">
+        <div><span>company</span><a href="/about.html">about</a><a href="/services.html">services</a><a href="/products.html">products</a><a href="/careers.html">careers</a></div>
+        <div><span>legal</span><a href="/terms.html">terms</a><a href="/privacy.html">privacy</a></div>
+        <div><span>reach</span><a href="/contact.html">contact</a><a href="mailto:contact@maatli.com">contact@maatli.com</a><a href="mailto:support@maatli.com">support@maatli.com</a></div>
       </div>
-
-    </div><!-- /.footer-main -->
-
+    </div>
     <div class="footer-bottom">
-      <address class="footer-addr">
-        <i class="bi bi-geo-alt-fill"></i>
-        Maatli Tech Private Limited &mdash; C-08, Ground Floor Mahal, Aangan, Kh. No. 1084, Sitapura Industrial Area, Jaipur &ndash; 302022, Rajasthan, India
-      </address>
-      All Rights Reserved &copy; 2026 Maatli Tech Private Limited
+      <span>© <span data-year>2026</span> Maatli Tech Private Limited. All rights reserved.</span>
+      <span>Made in Jaipur, India</span>
     </div>
-  </footer>
-
+  </div>
+</footer>
 </body>
-
 </html>

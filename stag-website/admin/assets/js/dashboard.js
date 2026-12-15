@@ -302,7 +302,7 @@
     if (catalog) {
       catalog.innerHTML = items.length ? items.map(item => `<div class="merchandise-item">
         ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="" class="merchandise-item-image" />` : '<div class="merchandise-item-image merchandise-item-image-empty">No image</div>'}
-        <div class="merchandise-item-details"><strong>${esc(item.name)}</strong><span>${esc(item.description || 'No description')}</span><span>${Number(item.pointsRequired || 0).toLocaleString()} points · ${Number(item.stock || 0).toLocaleString()} in stock · ${item.active === false ? 'Inactive' : 'Active'}</span></div>
+        <div class="merchandise-item-details"><strong>${esc(item.name)}</strong><span>${esc(item.description || 'No description')}</span><span>${Number(item.pointsRequired || 0).toLocaleString()} points${item.valueInRupees ? ' (₹' + Number(item.valueInRupees).toLocaleString() + ' value)' : ''} · ${Number(item.stock || 0).toLocaleString()} in stock · ${item.active === false ? 'Inactive' : 'Active'}</span></div>
         <div class="merchandise-item-actions"><button type="button" class="btn-sm btn-secondary merchandise-edit-btn" data-merchandise-id="${esc(item.id)}">Edit</button><button type="button" class="btn-sm btn-danger merchandise-delete-btn" data-merchandise-id="${esc(item.id)}">Delete</button></div>
       </div>`).join('') : '<p class="merchandise-empty">No merchandise created yet.</p>';
       catalog.querySelectorAll('.merchandise-edit-btn').forEach(button => button.addEventListener('click', () => editMerchandise(items.find(item => item.id === button.dataset.merchandiseId))));
@@ -320,6 +320,8 @@
     setRewardField('reward-pointsPerClubVisit', rewards.pointsPerClubVisit || 10);
     setRewardField('reward-referralPoints', rewards.referralRewardPoints || 25);
     setRewardField('reward-referralSignupPoints', rewards.referralSignupPoints || 10);
+    setRewardField('reward-netRevenueFactor', Math.round((rewards.netRevenueFactor || 0.7) * 100));
+    setRewardField('reward-merchandiseRedemptionRatioPercent', rewards.merchandiseRedemptionRatioPercent || 30);
     setRewardField('reward-level1Name', rewards.level1Name || 'Starter');
     setRewardField('reward-level2Name', rewards.level2Name || 'Pro');
     setRewardField('reward-level3Name', rewards.level3Name || 'Legend');
@@ -343,19 +345,22 @@
     const name = document.getElementById('merchandiseName')?.value.trim();
     const description = document.getElementById('merchandiseDescription')?.value.trim();
     const imageUrl = document.getElementById('merchandiseImageUrl')?.value.trim();
+    const valueInRupeesRaw = document.getElementById('merchandiseValueInRupees')?.value;
+    const valueInRupees = valueInRupeesRaw ? Number(valueInRupeesRaw) : 0;
     const pointsRequired = Number(document.getElementById('merchandisePointsRequired')?.value || 0);
     const stock = Number(document.getElementById('merchandiseStock')?.value || 0);
     const active = document.getElementById('merchandiseActive')?.checked !== false;
     if (!name) { toast('Enter a merchandise name'); return; }
     if (!Number.isFinite(pointsRequired) || pointsRequired < 0 || !Number.isFinite(stock) || stock < 0) { toast('Enter valid points and inventory'); return; }
     const endpoint = editingMerchandiseId ? API_BASE + '/v1/admin/merchandise/' + encodeURIComponent(editingMerchandiseId) : API_BASE + '/v1/admin/merchandise';
-    const result = await apiAbs(endpoint, { method: editingMerchandiseId ? 'PUT' : 'POST', body: JSON.stringify({ name, description, imageUrl, pointsRequired, stock, active }) });
+    const result = await apiAbs(endpoint, { method: editingMerchandiseId ? 'PUT' : 'POST', body: JSON.stringify({ name, description, imageUrl, valueInRupees, pointsRequired, stock, active }) });
     if (!result) { toast(editingMerchandiseId ? 'Failed to update merchandise' : 'Failed to create merchandise'); return; }
     merchandiseLoaded = false;
     await loadMerchandise();
     document.getElementById('merchandiseName').value = '';
     document.getElementById('merchandiseDescription').value = '';
     document.getElementById('merchandiseImageUrl').value = '';
+    document.getElementById('merchandiseValueInRupees').value = '';
     document.getElementById('merchandisePointsRequired').value = '0';
     document.getElementById('merchandiseStock').value = '0';
     document.getElementById('merchandiseActive').checked = true;
@@ -371,6 +376,7 @@
     setRewardField('merchandiseName', item.name);
     setRewardField('merchandiseDescription', item.description || '');
     setRewardField('merchandiseImageUrl', item.imageUrl || '');
+    setRewardField('merchandiseValueInRupees', item.valueInRupees || '');
     setRewardField('merchandisePointsRequired', item.pointsRequired || 0);
     setRewardField('merchandiseStock', item.stock || 0);
     document.getElementById('merchandiseActive').checked = item.active !== false;
@@ -394,6 +400,8 @@
         pointsPerClubVisit: Number(value('reward-pointsPerClubVisit')),
         referralRewardPoints: Number(value('reward-referralPoints')),
         referralSignupPoints: Number(value('reward-referralSignupPoints')),
+        netRevenueFactor: Number(value('reward-netRevenueFactor')) / 100,
+        merchandiseRedemptionRatioPercent: Number(value('reward-merchandiseRedemptionRatioPercent')),
         level1Name: value('reward-level1Name'), level2Name: value('reward-level2Name'),
         level3Name: value('reward-level3Name'), level4Name: value('reward-level4Name'),
         level1MinPoints: Number(value('reward-level1MinPoints')), level2MinPoints: Number(value('reward-level2MinPoints')),
@@ -572,6 +580,18 @@
     panel.hidden = !panel.hidden;
   });
   document.getElementById('merchandiseSaveBtn')?.addEventListener('click', createMerchandise);
+  document.getElementById('merchandiseValueInRupees')?.addEventListener('input', function () {
+    const hint = document.getElementById('merchandisePointsHint');
+    if (!hint) return;
+    const value = Number(this.value);
+    if (!value) {
+      hint.textContent = 'Setting a value above overrides this at the current redemption ratio when saved.';
+      return;
+    }
+    const ratioPercent = Number(document.getElementById('reward-merchandiseRedemptionRatioPercent')?.value) || 30;
+    const suggested = Math.round(value / (ratioPercent / 100));
+    hint.textContent = 'Will be saved as ' + suggested.toLocaleString() + ' points at the current ' + ratioPercent + '% ratio.';
+  });
 
   // ── Users ─────────────────────────────────────────────────────────────────────
   let userPage = 1;
